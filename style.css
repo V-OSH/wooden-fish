@@ -1,0 +1,280 @@
+body {
+    /* Warm zen sand/cream background - peaceful and natural */
+    background-color: #f0ebe3;
+    font-family: "KaiTi", "STKaiti", "SimSun", serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    transition: background-color 0.5s, color 0.5s;
+    overflow: hidden;
+    color: #4a4640;
+}
+
+body.dark-mode {
+    /* Deep meditative night sky - serene and calm */
+    background: radial-gradient(ellipse at bottom, #1f1a17 0%, #0f0d0c 100%);
+    color: #a8a095;
+}
+
+.container {
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+#wooden-fish {
+    width: 300px;
+    cursor: pointer;
+    transition: transform 0.2s ease-out, filter 0.2s ease-out;
+    filter: drop-shadow(0 0 15px rgba(180, 160, 130, 0.4));
+}
+
+#wooden-fish:hover {
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 20px rgba(180, 160, 130, 0.6));
+}
+
+
+.knocking {
+    animation: knock-effect 0.4s ease-out;
+}
+
+
+@keyframes knock-effect {
+    0% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(0.96);
+    }
+    80% {
+        transform: scale(1.02);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@font-face {
+  font-family: 'YanShiXiaXingKai';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('asset/YanShiXiaXingKai-2.woff2') format('woff2');
+}
+
+#merit-display {
+    font-size: 48px;
+    font-weight: bold;
+    font-family: "YanShiXiaXingKai", "KaiTi", "STKaiti", "SimSun", serif;
+    color: #8b7355;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
+    margin-bottom: 10px;
+    transition: opacity 0.5s;
+}
+
+body.dark-mode #merit-display {
+    color: #b8a890;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* 设置面板样式 */
+.settings-panel {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #f5f0e8;
+    padding: 25px;
+    border: 1px solid #d8d0c5;
+    border-radius: 15px;
+    z-index: 100;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+    width: 90%;
+    max-width: 400px;
+    color: #4a4640;
+}
+
+body.dark-mode .settings-panel {
+    background-color: #2a2522;
+    border-color: #3d3530;
+    color: #a8a095;
+}
+
+.settings-panel h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: normal;
+}
+
+.settings-panel .close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    cursor: pointer;
+    font-size: 24px;
+    color: #9a9085;
+}
+
+/* 设置项容器 */
+.setting-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 8px 0;
+}
+
+/* 设置项标签 */
+.setting-item label {
+    width: 150px;
+    text-align: right;
+    margin-right: 15px;
+    font-size: 14px;
+    color: #6a6258;
+}
+
+body.dark-mode .setting-item label {
+    color: #8a8278;
+}
+
+/* 设置项输入框和选择框 */
+.setting-item input[type="number"],
+.setting-item input[type="text"],
+.setting-item input[type="file"] {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #d0c8c0;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: rgba(255, 255, 255, 0.7);
+    width: 100%;
+    box-sizing: border-box;
+    color: #4a4640;
+}
+
+.setting-item input[type="checkbox"] {
+    margin-right: 5px;
+    width: 16px;
+    height: 16px;
+    accent-color: #a89580;
+}
+
+body.dark-mode .setting-item input {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-color: #3d3530;
+    color: #a8a095;
+}
+
+/* 保存按钮 */
+#save-settings-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #a89580 0%, #8a7565 100%);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+#save-settings-btn:hover {
+    background: linear-gradient(135deg, #8a7565 0%, #6b5a4a 100%);
+    transform: translateY(-1px);
+}
+
+body.dark-mode #save-settings-btn {
+    background: linear-gradient(135deg, #6b5a4a 0%, #5a4a3a 100%);
+}
+
+body.dark-mode #save-settings-btn:hover {
+    background: linear-gradient(135deg, #5a4a3a 0%, #4a3a2a 100%);
+}
+
+.merit-popup {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    color: #a89580;
+    text-shadow: 0 0 10px rgba(168, 149, 128, 0.5), 0 2px 8px rgba(168, 149, 128, 0.3);
+    animation: riseAndFade 1.5s forwards cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    z-index: 50;
+}
+
+@keyframes riseAndFade {
+    from {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(0.8);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -100px) scale(1.2);
+    }
+}
+
+/* 底部操作区域容器 */
+.bottom-controls {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+}
+
+body:hover .bottom-controls {
+    opacity: 0.6;
+}
+
+.bottom-controls:hover {
+    opacity: 1;
+}
+
+/* 新的按钮样式 */
+.control-btn {
+    background: transparent;
+    border: none;
+    color: #8a7d70;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.control-btn:hover {
+    color: #5a5045;
+}
+
+body.dark-mode .control-btn {
+    color: #7a7268;
+}
+
+body.dark-mode .control-btn:hover {
+    color: #c8b8a8;
+}
+
+/* 莲花样式 */
+#lotus-flower {
+    width: 150px;
+    opacity: 0.1;
+    transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    filter: drop-shadow(0 0 20px rgba(200, 180, 150, 0.3));
+    margin-bottom: 20px;
+}

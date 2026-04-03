@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knock the Wooden Fish</title>
+    <meta name="description" content="A Zen Buddhist wooden fish simulator with lotus visualization">
+    <link rel="stylesheet" href="style.css">
+    <script src="asset/howler.min.js"></script>
+</head>
+<body class="dark-mode">
+    <div class="container" id="main-content">
+        <p id="merit-display"><span id="merit-count">0</span></p>
+        <img src="asset/lotus.png" alt="Lotus" id="lotus-flower" loading="lazy">
+        <img src="asset/wooden_fish.png" alt="Wooden Fish" id="wooden-fish" loading="lazy">
+
+        <div class="settings-panel" id="settings-panel" role="dialog" aria-labelledby="settings-title">
+            <span class="close-btn" id="close-settings-btn" aria-label="Close settings">&times;</span>
+            <h2 id="settings-title">设置</h2>
+            <div class="setting-item">
+                <label for="wooden-fish-size-input">木鱼尺寸 (px):</label>
+                <input type="number" id="wooden-fish-size-input" value="300" aria-label="Wooden fish size in pixels">
+            </div>
+            <div class="setting-item">
+                <label for="merit-sentence-input">"功德" 文字:</label>
+                <input type="text" id="merit-sentence-input" placeholder="功德" aria-label="Merit text display">
+            </div>
+            <div class="setting-item">
+                <label for="image-file-input">自定义木鱼图片:</label>
+                <input type="file" id="image-file-input" accept="image/*" aria-label="Custom wooden fish image">
+            </div>
+            <div class="setting-item">
+                <label for="custom-sentence-input">自定义弹出文字:</label>
+                <input type="text" id="custom-sentence-input" placeholder="功德 + 1" aria-label="Custom popup text">
+            </div>
+            <div class="setting-item">
+                <label for="sound-file-input">自定义音效:</label>
+                <input type="file" id="sound-file-input" accept="audio/*" aria-label="Custom sound effect">
+            </div>
+            <div class="setting-item">
+                <label for="dark-mode-checkbox">深色模式:</label>
+                <input type="checkbox" id="dark-mode-checkbox" checked aria-label="Dark mode toggle">
+            </div>
+            <button id="save-settings-btn" aria-label="Save settings">保存</button>
+        </div>
+    </div>
+
+    <div class="bottom-controls">
+        <button id="auto-click-btn" class="control-btn" aria-label="Toggle auto click mode">自动点击</button>
+        <button id="settings-btn" class="control-btn" aria-label="Open settings">设置</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
